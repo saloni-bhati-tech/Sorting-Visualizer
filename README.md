@@ -44,7 +44,7 @@ https://saloni-bhati-tech.github.io/Sorting-Visualizer/
 ## 📷 Screenshots
 
 ### Home
-![Home](images/homePage.png)
+![Home](homePage.png)
 
 ---
 
