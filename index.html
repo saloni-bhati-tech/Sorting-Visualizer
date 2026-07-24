@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithmic Data Visualizer Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>⚡ Algorithmic Data Visualizer Pro</h1>
+        <p>A real-time sandbox rendering core sorting algorithms and asynchronous execution states.</p>
+    </header>
+
+    <main>
+        <!-- Advanced Control Panel -->
+        <section class="control-panel">
+            <div class="control-group row">
+                <button id="generate-btn" class="btn btn-primary">Generate Dataset</button>
+                <button id="pause-btn" class="btn btn-control" disabled>Pause</button>
+                <button id="reset-btn" class="btn btn-control">Reset</button>
+            </div>
+            
+            <div class="control-group sliders">
+                <label>
+                    <span>Speed (ms):</span>
+                    <input type="range" id="speed-slider" min="1" max="300" value="30">
+                </label>
+                <label>
+                    <span>Size:</span>
+                    <input type="range" id="size-slider" min="10" max="100" value="40">
+                </label>
+            </div>
+
+            <div class="control-group algo-buttons">
+                <button id="bubble-btn" class="btn btn-algo">Bubble</button>
+                <button id="selection-btn" class="btn btn-algo">Selection</button>
+                <button id="insertion-btn" class="btn btn-algo">Insertion</button>
+                <button id="merge-btn" class="btn btn-algo">Merge</button>
+                <button id="quick-btn" class="btn btn-algo">Quick</button>
+                <button id="heap-btn" class="btn btn-algo">Heap</button>
+            </div>
+        </section>
+
+        <!-- Live Metrics Panel -->
+        <section class="metrics-panel">
+            <div class="metric-card">
+                <span class="metric-label">Algorithm:</span>
+                <span id="current-algo" class="metric-value">-</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Comparisons:</span>
+                <span id="comparison-count" class="metric-value">0</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Swaps / Writes:</span>
+                <span id="swap-count" class="metric-value">0</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Time Complexity:</span>
+                <span id="time-complexity" class="metric-value">-</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Space Complexity:</span>
+                <span id="space-complexity" class="metric-value">-</span>
+            </div>
+        </section>
+
+        <!-- Color Legend Indicator -->
+        <section class="legend-panel">
+            <div class="legend-item"><span class="legend-color default-color"></span> Unsorted</div>
+            <div class="legend-item"><span class="legend-color compare-color"></span> Comparing</div>
+            <div class="legend-item"><span class="legend-color swap-color"></span> Swap / Write</div>
+            <div class="legend-item"><span class="legend-color sorted-color"></span> Sorted</div>
+        </section>
+
+        <!-- Dynamic Visualization Canvas -->
+        <section id="container" class="visualizer-canvas"></section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

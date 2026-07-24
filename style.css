@@ -1,0 +1,219 @@
+:root {
+    --bg-main: #0b0f19;
+    --bg-card: #151d30;
+    --accent-cyan: #00f2fe;
+    --accent-purple: #4facfe;
+    
+    /* Strict Functional Colors */
+    --color-default: #38ef7d;   /* Green */
+    --color-compare: #ff416c;   /* Crimson Pink */
+    --color-swap: #ff9f43;      /* Orange */
+    --color-sorted: #00f2fe;    /* Electric Cyan */
+    
+    --text-primary: #ffffff;
+    --text-secondary: #8a99ad;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.3rem;
+    margin: 0 0 5px 0;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.control-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 2px solid #202b42;
+    padding-bottom: 20px;
+    margin-bottom: 15px;
+}
+
+.control-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.control-group.row {
+    flex-direction: row;
+}
+
+.sliders {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.sliders label {
+    display: flex;
+    justify-content: space-between;
+    width: 200px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+input[type="range"] {
+    accent-color: var(--accent-cyan);
+    cursor: pointer;
+}
+
+.btn {
+    border: none;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00f2fe, #4facfe);
+    color: #000;
+}
+
+.btn-control {
+    background-color: #ff9f43;
+    color: #000;
+}
+
+#reset-btn {
+    background-color: #ee5253;
+    color: #fff;
+}
+
+.btn-algo {
+    background-color: #202b42;
+    color: var(--text-primary);
+    border: 1px solid #2d3d5e;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 242, 254, 0.2);
+}
+
+.btn-algo:hover:not(:disabled) {
+    background-color: #2d3d5e;
+}
+
+.btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none !important;
+}
+
+/* Metrics and Data Styling */
+.metrics-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.metric-card {
+    background-color: #0b0f19;
+    padding: 10px 15px;
+    border-radius: 6px;
+    border-left: 3px solid var(--accent-purple);
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metric-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-top: 2px;
+}
+
+/* Legend Panel Styling */
+.legend-panel {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.default-color { background-color: var(--color-default); }
+.compare-color { background-color: var(--color-compare); }
+.swap-color { background-color: var(--color-swap); }
+.sorted-color { background-color: var(--color-sorted); }
+
+/* Main Visualizer Rendering Field */
+.visualizer-canvas {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 360px;
+    background-color: #0b0f19;
+    border-radius: 8px;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.bar {
+    flex-grow: 1;
+    margin: 0 1px;
+    background-color: var(--color-default);
+    border-radius: 3px 3px 0 0;
+}
